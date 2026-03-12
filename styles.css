@@ -111,11 +111,11 @@ label {
   letter-spacing: 0.08em;
 }
 
-textarea {
+input {
   width: 100%;
   padding: 0.9rem;
   resize: vertical;
-  min-height: 130px;
+  min-height: 30px;
   border: 1px solid rgba(83, 255, 162, 0.45);
   border-radius: 8px;
   color: var(--text);

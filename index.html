@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CodetriX | Matrix API Console</title>
+    <title>CodetriX</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,28 +18,29 @@
     <main class="panel" role="main">
       <header class="panel__header">
         <p class="badge">SISTEMA ACTIVO</p>
-        <h1>Matrix API Console</h1>
+        <h1>CodetriX</h1>
         <p class="subtitle">Ingresa dos bloques de texto para enviarlos a una API.</p>
       </header>
 
       <form id="apiForm" class="api-form">
-        <label for="textA">Texto A</label>
-        <textarea
+        <label for="textA">Codigo del alumno</label>
+        <input
+          type="text"
           id="textA"
           name="textA"
           rows="6"
           placeholder="Escribe el primer texto..."
           required
-        ></textarea>
+        ></input>
 
-        <label for="textB">Texto B</label>
-        <textarea
+        <label for="textB">Codigo a canjear</label>
+        <input
           id="textB"
           name="textB"
           rows="6"
           placeholder="Escribe el segundo texto..."
           required
-        ></textarea>
+        ></input>
 
         <button type="submit" id="sendBtn">Transmitir</button>
       </form>
