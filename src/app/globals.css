@@ -1,10 +1,8 @@
 :root {
   --bg-0: #030706;
   --bg-1: #07140f;
-  --grid: rgba(83, 255, 162, 0.08);
   --line: rgba(83, 255, 162, 0.16);
   --neon: #53ffa2;
-  --neon-soft: #2ac777;
   --text: #c6ffd9;
   --text-dim: #7fb996;
   --danger: #ff7575;
@@ -18,7 +16,7 @@ html,
 body {
   margin: 0;
   min-height: 100%;
-  font-family: "Share Tech Mono", monospace;
+  font-family: var(--font-share-tech-mono), monospace;
   color: var(--text);
   background:
     radial-gradient(circle at 20% 10%, rgba(28, 90, 57, 0.35), transparent 30%),
@@ -71,6 +69,7 @@ body::before {
     opacity: 0;
     transform: translateY(12px) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -114,7 +113,6 @@ label {
 input {
   width: 100%;
   padding: 0.9rem;
-  resize: vertical;
   min-height: 30px;
   border: 1px solid rgba(83, 255, 162, 0.45);
   border-radius: 8px;
@@ -125,7 +123,7 @@ input {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-textarea:focus {
+input:focus {
   outline: none;
   border-color: var(--neon);
   box-shadow: 0 0 0 3px rgba(83, 255, 162, 0.17);
