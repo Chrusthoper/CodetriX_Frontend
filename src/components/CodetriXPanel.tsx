@@ -2,37 +2,17 @@
 
 import { FormEvent, useState } from "react";
 import { MatrixRain } from "@/components/MatrixRain";
-
-type ApiState = {
-  status: string;
-  isError: boolean;
-  response: string;
-  isLoading: boolean;
-};
+import { useApiSubmit } from "@/hooks/useApiSubmit";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://httpbin.org/post";
-
-const initialState: ApiState = {
-  status: "Estado: esperando entrada...",
-  isError: false,
-  response: "La respuesta de la API aparecerá aqui.",
-  isLoading: false,
-};
 
 export function CodetriXPanel() {
   const [textA, setTextA] = useState("");
   const [textB, setTextB] = useState("");
-  const [apiState, setApiState] = useState<ApiState>(initialState);
+  const { apiState, submit } = useApiSubmit(API_URL);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
-    setApiState({
-      status: "Estado: enviando datos a la API...",
-      isError: false,
-      response: "Procesando...",
-      isLoading: true,
-    });
 
     const payload = {
       textA: textA.trim(),
@@ -40,35 +20,7 @@ export function CodetriXPanel() {
       timestamp: new Date().toISOString(),
     };
 
-    try {
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-        throw new Error(`La API respondio con estado ${response.status}`);
-      }
-
-      const data: unknown = await response.json();
-
-      setApiState({
-        status: "Estado: transmision completada.",
-        isError: false,
-        response: JSON.stringify(data, null, 2),
-        isLoading: false,
-      });
-    } catch (error) {
-      setApiState({
-        status: "Estado: error al conectar con la API.",
-        isError: true,
-        response: error instanceof Error ? error.message : String(error),
-        isLoading: false,
-      });
-    }
+    await submit(payload);
   };
 
   return (
